@@ -1,8 +1,3 @@
----
-title: "Starting Dev Environment"
-date: 2019-01-03T10:52:01-08:00
-draft: false
----
 # Classroom-Profiles
 [![Build Status](https://cloud.drone.io/api/badges/CSUN-Comp490/classroom-profiles/status.svg?branch=dev)](https://cloud.drone.io/CSUN-Comp490/classroom-profiles)
 
