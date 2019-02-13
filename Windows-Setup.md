@@ -2,16 +2,16 @@
 Developing on windows in somewhat annoying; this guide will help you set up an environment to develop on. 
 
 ## Installing WSL 
-* Open the Microsoft store by searching for the application in the task bar
+* Open the Microsoft store by searching for the application in the start bar
 * Click the search bar and search for `ubuntu`
 * Click `Ubuntu 18.04 LTS` and install the application
-* Launch the application in the same window or search for it in your task bar
+* Launch the application in the same window or search for it in your start bar
 * A terminal window will pop up with the text `Installing, this will take a few minutes`
 * Once finished, it'll ask to create a username and password *Note: This is separate from your windows one, you can use anything you want*
-* After creation you will see `user@computername` inside the terminal. Congratulations, you've installed WSL on your computer!
+* After creation, you will see `user@computername` inside the terminal. Congratulations, you've installed WSL on your computer!
 
 ## Mounting your Windows drive to Ubuntu
-You'll notice you wont see your windows folders inside WSL, this runs under a subsystem under windows. We're going to mount our Windows directory on WSL. 
+You'll notice you won't see your windows folders inside WSL, this runs under a subsystem under windows. We're going to mount our Windows directory on WSL. 
 
 Create the file
 ```console
@@ -31,7 +31,9 @@ This project requires a few tools: Docker, Npm, and Composer. This section will 
 ### Composer
 In your WSL terminal run the following command to install the php dependencies + composer(This will take awhile): 
 
-`sudo apt update && sudo apt install -y composer php php-curl php-common php-cli php-mysql php-mbstring php-mbstring php-fpm php-xml php-zip php-ldap unzip zip`
+```console
+sudo apt update && sudo apt install -y composer php php-curl php-common php-cli php-mysql php-mbstring php-mbstring php-fpm php-xml php-zip php-ldap unzip zip
+```
 
 Once installed verify composer and php packages properly work by running `composer install` in the directory of the classroom-profiles repo. Use `cd path/to/project/` to change directory in your terminal. 
 
@@ -50,7 +52,10 @@ nvm install --lts
 ```
 Once install verify you can use npm by running `npm install` in the project directory. 
 
-### Docker
+### Docker on Windows
+Make sure docker is running. On the taskbar icon on the right, right-click on the Docker whale. Select `Settings` --> `Expose docker daemon on tcp://localhost:2375 without TLS
+
+### Docker on Ubuntu
 Installing the latest version of Docker requires the addition of the official Docker repository. We're essentially following their official [docs](https://docs.docker.com/install/linux/docker-ce/ubuntu/), but I'm cutting out the unnecessary tasks. 
 
 ```console
@@ -82,3 +87,5 @@ sudo apt-get install -y docker-compose
 echo "export DOCKER_HOST=tcp://localhost:2375" >> ~/.bashrc && source ~/.bashrc
 ```
 
+### The end
+At this point, you should restart your computer.  Once it's booted back up, launch the Ubuntu terminal from your start bar, change directories to the project and run `docker-compose up -d`
