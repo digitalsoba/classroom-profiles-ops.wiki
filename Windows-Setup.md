@@ -81,7 +81,7 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io
 sudo usermod -aG docker $USER
 
 # Install Python pip and docker-compose
-sudo apt-get install -y docker-compose
+sudo apt install -y docker-compose
 
 # Export Docker host
 echo "export DOCKER_HOST=tcp://localhost:2375" >> ~/.bashrc && source ~/.bashrc
