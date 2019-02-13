@@ -39,34 +39,36 @@ Once install verify you can use npm by running `npm install` in the project dire
 ### Docker
 Installing the latest version of Docker requires the addition of the official Docker repository. We're essentially following their official [docs](https://docs.docker.com/install/linux/docker-ce/ubuntu/), but I'm cutting out the unnecessary tasks. 
 
-1. Update package index
+```console
+# Update package index
+sudo apt update
 
-`sudo apt update`
+# Install dependencies
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg-agent software-properties-common
 
-2. Install dependencies
+# Add official docker GPG key
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 
-`sudo apt-get install -y apt-transport-https ca-certificates curl gnupg-agent software-properties-common`
+# Install the repository
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 
-3. Add official docker GPG key
+# Update apt package index again
+sudo apt update
 
-`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+# Install Docker CE and containerd
+sudo apt install -y docker-ce docker-ce-cli containerd.io
 
-4. Install the repository
+# Add user to the docker group
+sudo usermod -aG docker $USER
 
-`sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
+# Install Python pip and docker-compose
+# Install Python and PIP.
+sudo apt-get install -y python python-pip
 
-5. Update apt package index again
+# Install Docker Compose into your user's home directory.
+sudo apt-get install -y python python-pip && pip install --user docker-compose
 
-`sudo apt update`
-
-6. Install Docker CE and containerd
-
-`sudo apt install -y docker-ce docker-ce-cli containerd.io`
-
-7. Add user to the docker group
-
-`sudo usermod -aG docker $USER`
-
-8. 
-
+# Export dockerhost
+echo "export DOCKER_HOST=tcp://localhost:2375" >> ~/.bashrc && source ~/.bashrc
+```
 
