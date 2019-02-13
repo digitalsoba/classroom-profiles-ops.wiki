@@ -12,8 +12,18 @@ Developing on windows in somewhat annoying; this guide will help you set up an e
 
 ## Mounting your Windows drive to Ubuntu
 You'll notice you wont see your windows folders inside WSL, this runs under a subsystem under windows. We're going to mount our Windows directory on WSL. 
-* To mount your Windows directories into WSL run this command in the terminal; this will create a symbolic link from the Windows mount into your Ubuntu home folder: `sudo ln -s /mnt/c/ windows`
-* Verify the link is correct with the command `ls -la`, you'll see a windows directory. Change directory into Windows with `cd windows`. Do another `ls` to verify you see everything in your Windows `C:\` drive
+
+Create the file
+```console
+sudo nano /etc/wsl.conf
+```
+
+Put this in the file
+```console
+[automount]
+root = /
+options = "metadata"
+```
 
 ## Installing all required packages
 This project requires a few tools: Docker, Npm, and Composer. This section will cover installing them all in WSL. 
@@ -28,12 +38,16 @@ Once installed verify composer and php packages properly work by running `compos
 ### NPM
 We're going to install Node.js and npm using NVM(Node Version Manager). Run the command below and source your bashrc file.
 
-`curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh | bash`
+```console
+# Install nvm
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh | bash
 
-`source ~/.bashrc`
+# Source bashrc 
+source ~/.bashrc
 
-`nvm install --lts`
-
+# Use lts version of node
+nvm install --lts
+```
 Once install verify you can use npm by running `npm install` in the project directory. 
 
 ### Docker
@@ -62,13 +76,9 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io
 sudo usermod -aG docker $USER
 
 # Install Python pip and docker-compose
-# Install Python and PIP.
-sudo apt-get install -y python python-pip
+sudo apt-get install -y docker-compose
 
-# Install Docker Compose into your user's home directory.
-sudo apt-get install -y python python-pip && pip install --user docker-compose
-
-# Export dockerhost
+# Export Docker host
 echo "export DOCKER_HOST=tcp://localhost:2375" >> ~/.bashrc && source ~/.bashrc
 ```
 
