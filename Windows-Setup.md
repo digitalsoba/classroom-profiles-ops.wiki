@@ -24,7 +24,7 @@ Put this in the file
 root = /
 options = "metadata"
 ```
-**Now sign out your Windows account**
+**Restart your machine**
 ## Installing all required packages
 This project requires a few tools: Docker, Npm, and Composer. This section will cover installing them all in WSL. 
 
