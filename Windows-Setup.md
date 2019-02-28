@@ -53,7 +53,7 @@ nvm install --lts
 Once install verify you can use npm by running `npm install` in the project directory. 
 
 ### Docker on Windows
-Make sure docker is running. On the taskbar icon on the right, right-click on the Docker whale. Select `Settings` --> `Expose docker daemon on tcp://localhost:2375 without TLS
+Make sure docker is running. On the taskbar icon on the right, right-click on the Docker whale. Select `Settings` --> `Expose docker daemon on tcp://localhost:2375 without TLS`
 
 ### Docker on Ubuntu
 Installing the latest version of Docker requires the addition of the official Docker repository. We're essentially following their official [docs](https://docs.docker.com/install/linux/docker-ce/ubuntu/), but I'm cutting out the unnecessary tasks. 
